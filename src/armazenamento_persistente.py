@@ -1,6 +1,16 @@
+from src.leitura_argumento import carregar_argumentos
 import struct
+import os
 
 ARQUIVO = "dados.dat"
+
+def configurar_armazenamento(caminho):
+    global ARQUIVO
+
+    os.makedirs(caminho, exist_ok=True)
+
+    ARQUIVO = os.path.join(caminho, "dados.dat")
+
 
 def put(chave, valor):
 
@@ -21,6 +31,7 @@ def put(chave, valor):
 def get(chave):
 
     with open(ARQUIVO, "rb") as arquivo:
+        valor_encontrado = None
 
         while True:
 
@@ -37,9 +48,9 @@ def get(chave):
             valor_bytes = arquivo.read(tamanho)
 
             if chave_lida == chave:
-                return valor_bytes.decode("utf-8")
-
-    return None
+                valor_encontrado = valor_bytes.decode("utf-8")
+    
+        return valor_encontrado
 
 
 def delete(chave):
@@ -80,16 +91,29 @@ def delete(chave):
             arquivo.write(cabecalho)
             arquivo.write(valor_bytes)
 
+def verify():
+    with open(ARQUIVO, "rb") as arquivo:
+        while True:
+            cabecalho = arquivo.read(12)
 
+            if len(cabecalho) == 0:
+                break
 
-put(1, "valor-1")
-put(2, "valor-2")
-put(3, "valor-3")
+            if len(cabecalho) < 12:
+                return False
 
-print(get(1))
+            chave_lida, tamanho = struct.unpack(
+                "<QI",
+                cabecalho
+            )
 
-delete(2)
+            valor_bytes = arquivo.read(tamanho)
 
-print(get(2))
+            if len(valor_bytes) != tamanho:
+                return False
 
+    return True
 
+if __name__ == "__main__":
+    argumentos = carregar_argumentos()
+    configurar_armazenamento(argumentos.data_dir)
