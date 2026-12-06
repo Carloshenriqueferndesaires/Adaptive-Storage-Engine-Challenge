@@ -2,10 +2,12 @@ import struct
 import os
 import json
 import sys
+
 RAIZ_PROJETO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 if RAIZ_PROJETO not in sys.path:
     sys.path.insert(0, RAIZ_PROJETO)
+    
 from src.leitura_argumento import carregar_argumentos
 ARQUIVO = "dados.dat"
 
