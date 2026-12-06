@@ -1,8 +1,6 @@
 import struct
 import os
-
 from pathlib import Path
-from src.leitura_argumento import carregar_argumentos
 from .formatar import serializador_do_cabecalho, desserializador_do_cabecalho, PUT, DELETE
 
 ARQUIVO = "dados.dat"
@@ -150,7 +148,3 @@ def verify():
                 return False
 
     return True
-
-if __name__ == "__main__":
-    argumentos = carregar_argumentos()
-    configurar_armazenamento(argumentos.data_dir)
