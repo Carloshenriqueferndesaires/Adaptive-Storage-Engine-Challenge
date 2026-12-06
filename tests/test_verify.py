@@ -1,7 +1,7 @@
 import struct
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from src import armazenamento_persistente as motor
+from engine import armazenamento_persistente as motor
 
 #verificar bytes
 with TemporaryDirectory() as pasta:

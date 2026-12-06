@@ -1,6 +1,6 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from src import armazenamento_persistente as motor
+from engine import armazenamento_persistente as motor
 
 with TemporaryDirectory() as pasta:
     motor.ARQUIVO = str(Path(pasta) / "dados.dat")
