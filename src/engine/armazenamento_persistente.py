@@ -90,59 +90,50 @@ def get(chave: int) -> bytes | None:
     return valor_encontrado
 
 
-def delete(chave):
+def delete(chave: int) -> None:
 
-    registros = []
+    if not isinstance(chave, int) or isinstance(chave, bool):
+        raise TypeError("valor da chave incorreto")
+
+    if not 0 <= chave <= (2**64 - 1):
+        raise ValueError("chave incorreta")
+
+    cabecalho = serializador_do_cabecalho(
+        chave,
+        DELETE,
+        0
+    )
+
+    with open(ARQUIVO, "ab") as arquivo:
+        arquivo.write(cabecalho)
+
+    with open(ARQUIVO, "ab") as arquivo:
+        arquivo.write(cabecalho)
+
+def verify() -> bool:
+
+    if not Path(ARQUIVO).exists():
+        return True
 
     with open(ARQUIVO, "rb") as arquivo:
-
         while True:
-
-            cabecalho = arquivo.read(12)
+            cabecalho = arquivo.read(TAMANHO_DO_CABECALHO)
 
             if not cabecalho:
                 break
 
-            chave_lida, tamanho = struct.unpack(
-                "<QI",
-                cabecalho
-            )
-
-            valor_bytes = arquivo.read(tamanho)
-
-            if chave_lida != chave:
-                registros.append(
-                    (chave_lida, valor_bytes)
-                )
-
-    with open(ARQUIVO, "wb") as arquivo:
-
-        for chave_lida, valor_bytes in registros:
-
-            cabecalho = struct.pack(
-                "<QI",
-                chave_lida,
-                len(valor_bytes)
-            )
-
-            arquivo.write(cabecalho)
-            arquivo.write(valor_bytes)
-
-def verify():
-    with open(ARQUIVO, "rb") as arquivo:
-        while True:
-            cabecalho = arquivo.read(12)
-
-            if len(cabecalho) == 0:
-                break
-
-            if len(cabecalho) < 12:
+            if len(cabecalho) != TAMANHO_DO_CABECALHO:
                 return False
 
-            chave_lida, tamanho = struct.unpack(
-                "<QI",
+            chave_lida, operacao, tamanho = desserializador_do_cabecalho(
                 cabecalho
             )
+
+            if operacao not in (PUT, DELETE):
+                return False
+
+            if operacao == DELETE and tamanho != 0:
+                return False
 
             valor_bytes = arquivo.read(tamanho)
 

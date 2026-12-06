@@ -1,39 +1,37 @@
-import struct
-from pathlib import Path
-from tempfile import TemporaryDirectory
-from engine import armazenamento_persistente as motor
+from src.engine import armazenamento_persistente as motor
+from src.engine.formatar import PUT, serializador_do_cabecalho
 
-#verificar bytes
-with TemporaryDirectory() as pasta:
-    motor.ARQUIVO = str(Path(pasta) / "dados.dat")
 
-    Path(motor.ARQUIVO).touch()
+# verificar arquivo vazio
+def test_verify_arquivo_vazio(tmp_path):
+    motor.ARQUIVO = tmp_path / "dados.dat"
+    motor.ARQUIVO.touch()
 
     assert motor.verify() is True
 
-#verificar arquivo vazio
-with TemporaryDirectory() as pasta:
-    motor.ARQUIVO = str(Path(pasta) / "dados.dat")
 
-    motor.put(10, "Carlos")
-    motor.put(20, "Elyda")
+# verificar bytes
+def test_verify_bytes(tmp_path):
+    motor.ARQUIVO = tmp_path / "dados.dat"
+
+    motor.put(10, b"Carlos")
+    motor.put(20, b"Elyda")
 
     assert motor.verify() is True
 
-#verificar arquivo incompleto ou com error
-with TemporaryDirectory() as pasta:
-    motor.ARQUIVO = str(Path(pasta) / "dados.dat")
 
-    Path(motor.ARQUIVO).write_bytes(b"abc")
+# verificar arquivo incompleto ou com erro
+def test_verify_arquivo_incompleto(tmp_path):
+    motor.ARQUIVO = tmp_path / "dados.dat"
+    motor.ARQUIVO.write_bytes(b"abc")
 
     assert motor.verify() is False
 
-#valor incompleto
-with TemporaryDirectory() as pasta:
-    motor.ARQUIVO = str(Path(pasta) / "dados.dat")
 
-    cabecalho = struct.pack("<QI", 10, 6)
-
-    Path(motor.ARQUIVO).write_bytes(cabecalho + b"abc")
+# valor incompleto
+def test_verify_valor_incompleto(tmp_path):
+    motor.ARQUIVO = tmp_path / "dados.dat"
+    cabecalho = serializador_do_cabecalho(10, PUT, 6)
+    motor.ARQUIVO.write_bytes(cabecalho + b"abc")
 
     assert motor.verify() is False
