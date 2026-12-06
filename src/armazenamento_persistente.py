@@ -1,6 +1,21 @@
 import struct
+import os
+import json
+import sys
+RAIZ_PROJETO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+if RAIZ_PROJETO not in sys.path:
+    sys.path.insert(0, RAIZ_PROJETO)
+from src.leitura_argumento import carregar_argumentos
 ARQUIVO = "dados.dat"
+
+def configurar_armazenamento(caminho):
+    global ARQUIVO
+
+    os.makedirs(caminho, exist_ok=True)
+
+    ARQUIVO = os.path.join(caminho, "dados.dat")
+
 
 def put(chave, valor):
 
@@ -21,6 +36,7 @@ def put(chave, valor):
 def get(chave):
 
     with open(ARQUIVO, "rb") as arquivo:
+        valor_encontrado = None
 
         while True:
 
@@ -37,9 +53,9 @@ def get(chave):
             valor_bytes = arquivo.read(tamanho)
 
             if chave_lida == chave:
-                return valor_bytes.decode("utf-8")
-
-    return None
+                valor_encontrado = valor_bytes.decode("utf-8")
+    
+        return valor_encontrado
 
 
 def delete(chave):
@@ -80,16 +96,88 @@ def delete(chave):
             arquivo.write(cabecalho)
             arquivo.write(valor_bytes)
 
+def verify():
+    with open(ARQUIVO, "rb") as arquivo:
+        while True:
+            cabecalho = arquivo.read(12)
+
+            if len(cabecalho) == 0:
+                break
+
+            if len(cabecalho) < 12:
+                return False
+
+            chave_lida, tamanho = struct.unpack(
+                "<QI",
+                cabecalho
+            )
+
+            valor_bytes = arquivo.read(tamanho)
+
+            if len(valor_bytes) != tamanho:
+                return False
+
+    return True
+
+def processar_workload(caminho_entrada, caminho_saida):
+
+    with open(caminho_entrada, "r", encoding="utf-8") as entrada, \
+            open(caminho_saida, "w", encoding="utf-8") as saida:
+
+        for linha in entrada:
+
+            if not linha.strip():
+                continue
+
+            operacao = json.loads(linha)
+
+            identificador = operacao.get("id")
+            tipo = operacao.get("op")
+            chave = operacao.get("key")
+
+            if tipo == "put":
+
+                put(chave, operacao["value"])
+
+                resultado = {
+                    "id": identificador,
+                    "op": tipo,
+                    "status": "ok"
+                }
+
+            elif tipo == "get":
+
+                valor = get(chave)
+
+                resultado = {
+                    "id": identificador,
+                    "op": tipo,
+                    "status": "ok",
+                    "value": valor
+                }
+
+            elif tipo == "delete":
+
+                delete(chave)
+
+                resultado = {
+                    "id": identificador,
+                    "op": tipo,
+                    "status": "ok"
+                }
+
+            else:
+                raise ValueError(
+                    f"Operação desconhecida: {tipo}"
+                )
+
+            saida.write(
+                json.dumps(resultado, ensure_ascii=False) + "\n"
+            )
 
 
-put(1, "valor-1")
-put(2, "valor-2")
-put(3, "valor-3")
 
-print(get(1))
-
-delete(2)
-
-print(get(2))
-
-
+if __name__ == "__main__":
+    argumentos = carregar_argumentos()
+    configurar_armazenamento(argumentos.data_dir)
+    processar_workload(argumentos.input,argumentos.output)
