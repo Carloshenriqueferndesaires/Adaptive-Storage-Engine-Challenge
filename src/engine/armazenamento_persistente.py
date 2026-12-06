@@ -107,9 +107,6 @@ def delete(chave: int) -> None:
     with open(ARQUIVO, "ab") as arquivo:
         arquivo.write(cabecalho)
 
-    with open(ARQUIVO, "ab") as arquivo:
-        arquivo.write(cabecalho)
-
 def verify() -> bool:
 
     if not Path(ARQUIVO).exists():
