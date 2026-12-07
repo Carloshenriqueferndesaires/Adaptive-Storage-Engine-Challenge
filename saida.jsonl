@@ -1,12 +1,12 @@
-{"id": 1, "op": "put", "status": "ok"}
-{"id": 2, "op": "get", "status": "ok", "value": null}
-{"id": 3, "op": "delete", "status": "ok"}
-{"id": 4, "op": "put", "status": "ok"}
-{"id": 5, "op": "get", "status": "ok", "value": null}
-{"id": 6, "op": "delete", "status": "ok"}
-{"id": 7, "op": "put", "status": "ok"}
-{"id": 8, "op": "get", "status": "ok", "value": null}
-{"id": 9, "op": "delete", "status": "ok"}
-{"id": 10, "op": "put", "status": "ok"}
-{"id": 11, "op": "get", "status": "ok", "value": null}
-{"id": 12, "op": "delete", "status": "ok"}
+{"id": 1, "status": "ok"}
+{"id": 2, "status": "not_found"}
+{"id": 3, "status": "ok"}
+{"id": 4, "status": "ok"}
+{"id": 5, "status": "not_found"}
+{"id": 6, "status": "ok"}
+{"id": 7, "status": "ok"}
+{"id": 8, "status": "not_found"}
+{"id": 9, "status": "ok"}
+{"id": 10, "status": "ok"}
+{"id": 11, "status": "not_found"}
+{"id": 12, "status": "ok"}
