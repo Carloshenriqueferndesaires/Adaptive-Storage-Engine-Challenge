@@ -11,7 +11,7 @@ with open("workload.jsonl", "w", encoding="utf-8") as arquivo:
     for id_operacao in range(1, quantidade + 1):
 
         tipo = choice(operacoes)
-        chave = randint(1, mas(10, quantidade // 2))
+        chave = randint(1, max(10, quantidade // 2))
 
         if tipo == "put":
             tamanho = randint(1, 100)
@@ -37,7 +37,7 @@ with open("workload.jsonl", "w", encoding="utf-8") as arquivo:
                 "op": "delete",
                 "key": chave
             }
-
+            
         
         arquivo.write(json.dumps(operacao) + "\n")
 
