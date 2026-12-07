@@ -1,19 +1,18 @@
 
-.PHONY: install test test-put clean
+.PHONY: install test test-put clean run
 
 install:
-	python -m pip install -r requirements.txt
+	python3 -m pip install -r requirements.txt
 
 test:
-	python -m pytest -v tests/
-
+	python3 -m pytest -v src/testes/ -o "python_files=teste_*.py"
+	
 test-put:
-	python -m pytest -v tests/test_put.py
+	python3 -m pytest -v src/testes/teste_put.py -o "python_files=teste_*.py"
 
 clean:
 	rm -rf .pytest_cache
-	rm -rf tests/__pycache__
-	rm -rf src/**/__pycache__
+	find src -type d -name __pycache__ -prune -exec rm -rf {} +
 
 run:
 	chmod +x run.sh
