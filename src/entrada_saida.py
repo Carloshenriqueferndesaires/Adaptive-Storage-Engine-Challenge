@@ -69,7 +69,8 @@ def processar_workload(caminho_entrada, caminho_saida):
                     else:
                         resultado = {
                             "id": identificador,
-                            "status": "error"
+                            "status": "error",
+                            "message": "falha na verificação."
                         }
 
                 else:

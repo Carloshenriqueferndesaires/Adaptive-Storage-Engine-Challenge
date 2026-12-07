@@ -9,3 +9,18 @@ __pycache__/
 # Ambientes virtuais
 .venv/
 venv/
+
+# Dados gerados durante os testes
+/dados/
+/dados-publicos-carlos/
+/dados-teste-carlos/
+
+# Resultados gerados
+/saida*.jsonl
+# Dados gerados durante os testes
+/dados/
+/dados-publicos-carlos/
+/dados-teste-carlos/
+
+# Resultados gerados
+/saida*.jsonl
