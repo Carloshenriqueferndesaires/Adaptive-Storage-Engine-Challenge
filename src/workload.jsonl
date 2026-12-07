@@ -1,25 +1,12 @@
-<<<<<<< HEAD
-{"id": 1, "op": "delete", "key": 8}
-{"id": 2, "op": "put", "key": 10, "value": "0AIQOkZKXqEOx1"}
-{"id": 3, "op": "delete", "key": 2}
-{"id": 4, "op": "put", "key": 8, "value": "hVpNxlMOAKcvZOELZP9UU1ztTvOc"}
-{"id": 5, "op": "get", "key": 8}
-{"id": 6, "op": "delete", "key": 3}
-{"id": 7, "op": "get", "key": 1}
-{"id": 8, "op": "delete", "key": 8}
-{"id": 9, "op": "delete", "key": 7}
-{"id": 10, "op": "put", "key": 5, "value": "pEokZ9XYakJYio"}
-{"id": 11, "op": "put", "key": 7, "value": "uauCMMkHDlytL6yiJ3DNKtlEOHCq8nmZaI3uByn5m2okC"}
-{"id": 12, "op": "put", "key": 1, "value": "8qtdr0tNP9M4uW4BT3Kq84wJfAcPnOtQCf39p1HgltP93g8P2cY4YgfG5ZuIjvT"}
-=======
-{"id": 1, "op": "get", "key": 9}
-{"id": 2, "op": "put", "key": 9, "value": "xegswT0l3jX35rfhe9hLGvWuvRzhfphXmzBvKIXnNj2fGy"}
-{"id": 3, "op": "get", "key": 6}
-{"id": 4, "op": "get", "key": 7}
-{"id": 5, "op": "get", "key": 2}
-{"id": 6, "op": "delete", "key": 2}
-{"id": 7, "op": "put", "key": 3, "value": "WLWhuOlTRUfhajucsbIy3rmtDibTrKW2T3XcR8GCtL7RF1dz3kpdbRkTcrC6jA7XjU5cqiWNSghLMzlDfRrqbLFOd7"}
-{"id": 8, "op": "get", "key": 2}
-{"id": 9, "op": "put", "key": 3, "value": "M6bCtLyqMg53o7JVQwepzw0UOOsbTo3"}
-{"id": 10, "op": "delete", "key": 8}
->>>>>>> def04a529a580911db6b7d6a8d5078e3381a331f
+{"id": 1, "op": "put", "key": 1, "value": "valor-1"}
+{"id": 2, "op": "get", "key": 9}
+{"id": 3, "op": "delete", "key": 5}
+{"id": 4, "op": "put", "key": 6, "value": "valor-6"}
+{"id": 5, "op": "get", "key": 10}
+{"id": 6, "op": "delete", "key": 8}
+{"id": 7, "op": "put", "key": 10, "value": "valor-10"}
+{"id": 8, "op": "get", "key": 10}
+{"id": 9, "op": "delete", "key": 6}
+{"id": 10, "op": "put", "key": 6, "value": "valor-6"}
+{"id": 11, "op": "get", "key": 10}
+{"id": 12, "op": "delete", "key": 3}

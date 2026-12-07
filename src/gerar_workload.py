@@ -1,44 +1,42 @@
 import json
-from string import ascii_letters, digits
-from random import choice, choices, randint
-
-operacoes = ["put", "get", "delete"]
+from random import randint
 
 quantidade = int(input("Quantidade de operações: "))
 
 with open("workload.jsonl", "w", encoding="utf-8") as arquivo:
 
-    for id_operacao in range(1, quantidade + 1):
+    id_operacao = 1
 
-        tipo = choice(operacoes)
-        chave = randint(1, max(10, quantidade // 2))
+    for i in range(1, quantidade + 1):
 
-        if tipo == "put":
-            tamanho = randint(1, 100)
-            valor = "".join(choices(ascii_letters + digits, k=tamanho))
-            
+        tipo = (i - 1) % 3
+
+        chave = randint(1, max(100, quantidade // 2))
+
+        if tipo == 0:
             operacao = {
                 "id": id_operacao,
                 "op": "put",
                 "key": chave,
-                "value": valor
+                "value": f"valor-{chave}"
             }
 
-        elif tipo == "get":
+        elif tipo == 1:
             operacao = {
                 "id": id_operacao,
                 "op": "get",
                 "key": chave
             }
 
-        else :
+        else:
             operacao = {
                 "id": id_operacao,
                 "op": "delete",
                 "key": chave
             }
-            
-        
+
         arquivo.write(json.dumps(operacao) + "\n")
+
+        id_operacao += 1
 
 print(f"{quantidade} operações geradas.")
