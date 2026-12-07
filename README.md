@@ -1,8 +1,12 @@
 ## 1. Sobre o projeto
 
-O Adaptive Storage Engine Challenge é um projeto desenvolvido para implementar um motor de armazenamento persistente em Python.
+O Adaptive Storage Engine Challenge é um projeto desenvolvido em Python para a disciplina de Estrutura de Dados II.
 
-O sistema recebe operações de armazenamento por meio de um arquivo de workload, executa operações de inserção (PUT), consulta (GET) e exclusão (DELETE) e registra os resultados em um arquivo de saída.
+O objetivo é implementar um mecanismo de armazenamento persistente (Storage Engine), capaz de armazenar, recuperar e remover dados em arquivos no disco.
+
+O sistema recebe uma sequência de operações por meio de um arquivo no formato JSON Lines (JSONL), processa cada operação na ordem em que aparece e registra as respectivas respostas em outro arquivo JSONL.
+
+O armazenamento utiliza um arquivo binário , permitindo que os dados permaneçam disponíveis mesmo após o encerramento e a reinicialização do programa.
 
 ## 2. Integrantes
 
@@ -12,13 +16,22 @@ O sistema recebe operações de armazenamento por meio de um arquivo de workload
 
 ## 3. Linguagem e tecnologias utilizadas
 
-- **Linguagem:** Python 3.
+- **Linguagem:** Python .
 - **Versão utilizada:** Python 3.14.7.
-- **Shell:** Bash (Git Bash no Windows).
+- **Shell:** Bash 
+- **Sistema de execução:** Linux ou Git Bash no Windows
 - **Formato de entrada e saída:** JSONL.
 - **Armazenamento persistente:** arquivo binário.
 
 ### Bibliotecas utilizadas
+ O projeto utiliza principalmente bibliotecas nativas do Python:
+
+- `json`: leitura e escrita dos arquivos JSONL.
+- `struct`: serialização e desserialização dos registros binários.
+- `os`: gerenciamento de diretórios e caminhos.
+- `pathlib`: manipulação de caminhos e verificação de arquivos.
+- `argparse`: leitura dos argumentos de execução.
+
 
 ## 4. Pré-requisitos
 Para executar o projeto, são necessários:
